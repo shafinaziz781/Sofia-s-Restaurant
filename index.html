@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofia's Restaurant – Big Flavor. Bigger Portions.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #8B1E1E;
+    --red-dark: #6a1616;
+    --red-light: #a52525;
+    --cream: #F5E6D3;
+    --cream-dark: #eddcc5;
+    --gold: #D4A373;
+    --gold-dark: #b8864f;
+    --charcoal: #333333;
+    --white: #ffffff;
+    --light-bg: #fdf8f3;
+    --shadow: 0 8px 40px rgba(139,30,30,0.12);
+    --shadow-sm: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--charcoal);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 24px rgba(139,30,30,0.10);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 42px; height: 42px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--red-dark); color: var(--white) !important; }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px;
+  }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--charcoal); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(135deg, rgba(139,30,30,0.85) 0%, rgba(80,10,10,0.75) 50%, rgba(0,0,0,0.6) 100%),
+      url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1800&q=90') center/cover no-repeat;
+  }
+
+  /* Animated grain overlay */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 5%;
+    max-width: 860px;
+    animation: heroFadeUp 1s ease forwards;
+  }
+
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,163,115,0.25);
+    border: 1px solid rgba(212,163,115,0.5);
+    color: var(--gold);
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+
+  .hero-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.88);
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-stars {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-bottom: 2.2rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .stars-row { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 15px 34px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--red-dark);
+    box-shadow: 0 8px 30px rgba(212,163,115,0.4);
+  }
+  .btn-primary:hover {
+    background: var(--gold-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(212,163,115,0.5);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255,255,255,0.6);
+  }
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .btn-red {
+    background: var(--red);
+    color: var(--white);
+    box-shadow: 0 8px 30px rgba(139,30,30,0.35);
+  }
+  .btn-red:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(139,30,30,0.45);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: rgba(255,255,255,0.5); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  }
+
+  /* ── SECTIONS GENERAL ── */
+  section { padding: 90px 5%; }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--red);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--red);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-title span { color: var(--red); }
+
+  .section-desc {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.8;
+    max-width: 600px;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--red);
+    padding: 0;
+    display: flex;
+  }
+
+  .stats-inner {
+    display: flex; width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    flex: 1; min-width: 160px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 30px 20px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    transition: background 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(255,255,255,0.06); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.75);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--light-bg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-img-wrap {
+    position: relative;
+  }
+
+  .about-img-main {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .about-img-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 12px 40px rgba(139,30,30,0.3);
+  }
+
+  .about-img-badge .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .about-img-badge .badge-text {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .about-highlights {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    margin-top: 2rem;
+  }
+
+  .highlight-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    border-left: 3px solid var(--gold);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .highlight-chip:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .highlight-chip .chip-icon { font-size: 1.2rem; }
+
+  /* ── MENU ── */
+  #menu { background: var(--white); }
+
+  .menu-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .menu-note {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 0.85rem;
+    color: var(--red);
+    font-weight: 600;
+    border: 1px solid var(--cream-dark);
+    max-width: 280px;
+    text-align: center;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .menu-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+
+  .menu-card-img {
+    width: 100%; height: 220px; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .menu-card:hover .menu-card-img { transform: scale(1.04); }
+
+  .menu-card-body {
+    padding: 20px 22px 24px;
+  }
+
+  .menu-card-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 6px;
+  }
+
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+
+  .menu-card-desc {
+    font-size: 0.82rem;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .menu-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .menu-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--red);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .menu-popular {
+    font-size: 0.7rem;
+    background: var(--cream);
+    color: var(--red);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .menu-cta {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    background: var(--red);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #why::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 350px; height: 350px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  #why::after {
+    content: '';
+    position: absolute; bottom: -120px; left: -60px;
+    width: 400px; height: 400px;
+    background: rgba(212,163,115,0.06);
+    border-radius: 50%;
+  }
+
+  .why-header { margin-bottom: 3.5rem; }
+  .why-header .section-title { color: var(--white); }
+  .why-header .section-tag { background: rgba(255,255,255,0.12); color: var(--gold); border-color: var(--gold); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+    position: relative; z-index: 1;
+  }
+
+  .why-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+  .why-card:hover {
+    background: rgba(255,255,255,0.13);
+    transform: translateY(-4px);
+    border-color: rgba(212,163,115,0.4);
+  }
+
+  .why-icon {
+    font-size: 2.5rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .why-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .why-card p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+  }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--light-bg); }
+
+  .reviews-header { margin-bottom: 3rem; }
+
+  .rating-summary {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 2.5rem;
+  }
+
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .rating-details .stars { color: var(--gold); font-size: 1.5rem; letter-spacing: 3px; }
+  .rating-count { font-size: 0.85rem; color: #777; margin-top: 4px; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .review-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+  .review-quote {
+    position: absolute; top: 18px; right: 22px;
+    font-size: 3.5rem;
+    color: var(--cream);
+    font-family: serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .review-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 12px; }
+
+  .review-text {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 18px;
+  }
+
+  .review-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .review-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .review-name { font-weight: 600; font-size: 0.88rem; color: var(--charcoal); }
+  .review-date { font-size: 0.75rem; color: #aaa; }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--white); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 240px);
+    gap: 14px;
+    margin-top: 2.5rem;
+  }
+
+  .gallery-item {
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gallery-item:first-child {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+  }
+
+  .gallery-item:nth-child(4) {
+    grid-column: 3 / 5;
+  }
+
+  .gallery-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-item:hover .gallery-img { transform: scale(1.07); }
+
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(139,30,30,0);
+    transition: background 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(139,30,30,0.25); }
+
+  /* ── LOCATION ── */
+  #location {
+    background: var(--light-bg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .location-info { padding-top: 10px; }
+
+  .info-block {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s;
+  }
+  .info-block:hover { transform: translateX(4px); }
+
+  .info-icon {
+    width: 44px; height: 44px;
+    background: var(--cream);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .info-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #aaa; margin-bottom: 4px; }
+  .info-value { font-size: 0.95rem; font-weight: 500; color: var(--charcoal); }
+  .info-value a { color: var(--red); text-decoration: none; }
+
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; font-size: 0.85rem; }
+  .hours-day { color: #777; }
+  .hours-time { font-weight: 500; }
+
+  .map-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    height: 380px;
+  }
+
+  .map-wrap iframe {
+    width: 100%; height: 100%; border: none;
+  }
+
+  /* ── SERVICES ── */
+  .services-strip {
+    background: var(--cream);
+    padding: 40px 5%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .service-pill {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--white);
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(212,163,115,0.3);
+  }
+
+  .service-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+
+  /* ── FINAL CTA ── */
+  #cta {
+    background: 
+      linear-gradient(135deg, rgba(139,30,30,0.95), rgba(80,10,10,0.98)),
+      url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80') center/cover no-repeat;
+    text-align: center;
+    padding: 100px 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,163,115,0.08) 0%, transparent 70%);
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1a0808;
+    color: rgba(255,255,255,0.7);
+    padding: 60px 5% 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    max-width: 280px;
+    margin-bottom: 20px;
+  }
+
+  .social-links {
+    display: flex; gap: 10px;
+  }
+
+  .social-btn {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--red); color: var(--white); }
+
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1rem;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.78rem;
+    flex-wrap: wrap; gap: 10px;
+  }
+
+  .footer-gold { color: var(--gold); }
+
+  /* ── MOBILE STICKY CTA ── */
+  .mobile-cta {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+    background: var(--red);
+    padding: 14px 20px;
+    box-shadow: 0 -4px 20px rgba(139,30,30,0.3);
+  }
+
+  .mobile-cta a {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 70px; left: 0; right: 0;
+      background: var(--white);
+      padding: 20px 5%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      gap: 1rem;
+    }
+
+    #about, #location {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-img-badge { bottom: 10px; right: 10px; }
+
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .gallery-item:first-child { grid-column: 1 / 3; grid-row: auto; }
+    .gallery-item:nth-child(4) { grid-column: auto; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+
+    .mobile-cta { display: block; }
+    body { padding-bottom: 60px; }
+
+    .stats-inner { flex-wrap: wrap; }
+    .stat-item { min-width: 50%; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 5%; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { grid-column: 1; }
+    .gallery-item:nth-child(4) { grid-column: 1; }
+    .about-highlights { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🍽️</div>
+    <span class="nav-logo-text">Sofia's</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#location">Contact</a></li>
+    <li><a href="tel:+19077481010" class="nav-cta">📞 Call Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Anchorage's #1 Family Restaurant</div>
+    <h1 class="hero-title">
+      Big Flavor.<br><em>Bigger Portions.</em><br>Welcome to Sofia's.
+    </h1>
+    <p class="hero-subtitle">
+      Anchorage's favorite family restaurant serving delicious comfort food at unbeatable prices. Come hungry — leave happy.
+    </p>
+    <div class="hero-stars">
+      <div class="stars-row">★★★★★</div>
+      <span><strong>4.8</strong> from 440+ happy diners</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">🍔 View Menu</a>
+      <a href="https://maps.google.com/?q=3801+Lois+Dr+Anchorage+AK+99517" target="_blank" class="btn btn-outline">📍 Get Directions</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num">4.8★</div>
+      <div class="stat-label">Star Rating</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num">440+</div>
+      <div class="stat-label">Happy Reviews</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num">$10–20</div>
+      <div class="stat-label">Per Person</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Family Friendly</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=90" alt="Sofia's Restaurant Interior" class="about-img-main">
+    <div class="about-img-badge">
+      <span class="badge-num">🏆</span>
+      <div class="badge-text">Local Favorite<br>Since Day One</div>
+    </div>
+  </div>
+  <div class="about-text reveal reveal-delay-2">
+    <div class="section-tag">Our Story</div>
+    <h2 class="section-title">A Place That Feels<br>Like <span>Home</span></h2>
+    <p class="section-desc">
+      Sofia's Restaurant is a beloved local gem known for generous portions, friendly service, and delicious comfort food that warms the soul. Nestled in the heart of Anchorage, we've built our reputation on one simple promise: leave every guest fully satisfied.
+    </p>
+    <p class="section-desc" style="margin-top:14px;">
+      Whether you're dining with family, grabbing a quick lunch, or discovering us for the first time — you'll feel the warmth the moment you walk through our doors.
+    </p>
+    <div class="about-highlights">
+      <div class="highlight-chip reveal reveal-delay-1"><span class="chip-icon">👨‍👩‍👧‍👦</span> Family-Friendly</div>
+      <div class="highlight-chip reveal reveal-delay-2"><span class="chip-icon">🥗</span> Fresh Ingredients</div>
+      <div class="highlight-chip reveal reveal-delay-3"><span class="chip-icon">💰</span> Affordable Prices</div>
+      <div class="highlight-chip reveal reveal-delay-4"><span class="chip-icon">🍽️</span> Huge Portions</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-tag">Our Menu</div>
+      <h2 class="section-title">Signature <span>Dishes</span></h2>
+    </div>
+    <div class="menu-note">🍽️ Large portions guaranteed —<br>come hungry!</div>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGD3GaIsNZVFISexk4SzEcSZTbffnXGGNHSB24mNOC2jexoCHNjPDNCrmA7ek5xNtvNwmB0Nunr0evTNhqsMw-5R6gla2SSvCbwDsTy8KHFlCNID88mut6A_xmcZiB3hNBzTnMg9w=s1360-w1360-h1020-rw" alt="Philly Cheese Steak" class="menu-card-img">
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Hot Sandwiches</div>
+        <div class="menu-card-name">Philly Cheese Steak</div>
+        <p class="menu-card-desc">Tender sliced beef, sautéed onions and peppers, melted provolone on a toasted hoagie roll.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">~$14</div>
+          <div class="menu-popular">⭐ Fan Favorite</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=85" alt="Mushroom Swiss Burger" class="menu-card-img">
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Burgers</div>
+        <div class="menu-card-name">Mushroom Swiss Burger</div>
+        <p class="menu-card-desc">Juicy beef patty topped with sautéed mushrooms, melted Swiss, and house sauce on a brioche bun.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">~$13</div>
+          <div class="menu-popular">🔥 Best Seller</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal reveal-delay-2">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHpQgSqBq3sD6NLi95UQhGeyMXRuWhEII1qiK2brehf7eebPqXt5hSjSZPZLOCrzTdJdL4WT_I4BH6w30D-1A8by144uTfMOSpEGaFZMIy3qufKs50tOXOSnT2wdqgSgkohxq_Q=s1360-w1360-h1020-rw" alt="French Dip Sandwich" class="menu-card-img">
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Classic Sandwiches</div>
+        <div class="menu-card-name">French Dip Sandwich</div>
+        <p class="menu-card-desc">Slow-roasted beef on a toasted roll served with rich au jus for dipping — a classic done right.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">~$14</div>
+          <div class="menu-popular">⭐ Classic</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHXNlNLiSZo6E82jKWtxTzWZKSrsp_iYzkVic3GcNgoSgTLITSBPXzulM6W28kZaUc17kKpFMTVS2gcwqQuQ_cf-tRabq_nB2IbdfM5-yM2MtRYEJivtl9W2suLqL6ExN0Wk10Vyg=s1360-w1360-h1020-rw" alt="BLT Avocado Sandwich" class="menu-card-img">
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Fresh & Light</div>
+        <div class="menu-card-name">BLT Avocado Sandwich</div>
+        <p class="menu-card-desc">Crispy bacon, fresh lettuce, tomatoes and creamy avocado on toasted sourdough — fresh and satisfying.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">~$12</div>
+          <div class="menu-popular">💚 Fresh Pick</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=600&q=85" alt="Garlic Bread" class="menu-card-img">
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Starters</div>
+        <div class="menu-card-name">Garlic Bread</div>
+        <p class="menu-card-desc">Thick-cut artisan bread, golden-toasted with house garlic butter and fresh herbs. Perfect to share.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">~$7</div>
+          <div class="menu-popular">🧄 Crowd Pleaser</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&q=85" alt="Meatball Sandwich" class="menu-card-img">
+      <div class="menu-card-body">
+        <div class="menu-card-tag">Hot Sandwiches</div>
+        <div class="menu-card-name">Meatball Sandwich</div>
+        <p class="menu-card-desc">Jumbo house-made meatballs in rich marinara, smothered with mozzarella on a warm hoagie.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">~$13</div>
+          <div class="menu-popular">🍝 Hearty Choice</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-cta reveal">
+    <a href="tel:+19077481010" class="btn btn-red">📞 Call to Order — +1 907-748-1010</a>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="why-header reveal">
+    <div class="section-tag">Why Sofia's</div>
+    <h2 class="section-title">Reasons to Love <span style="color:var(--gold)">Us</span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">🍖</span>
+      <h3>Huge Portions</h3>
+      <p>We don't do small. Every plate is generous, hearty, and built to satisfy.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <span class="why-icon">💵</span>
+      <h3>Affordable Prices</h3>
+      <p>Premium comfort food at honest prices. $10–20 per person — incredible value.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <span class="why-icon">😊</span>
+      <h3>Friendly Staff</h3>
+      <p>Our team treats you like family from the moment you walk in the door.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <span class="why-icon">✨</span>
+      <h3>Clean & Comfortable</h3>
+      <p>A relaxed, welcoming space where everyone feels at home.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-4">
+      <span class="why-icon">👨‍👩‍👧</span>
+      <h3>Perfect for Families</h3>
+      <p>Spacious seating, kid-friendly atmosphere, and something for everyone on the menu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-tag">Customer Love</div>
+    <h2 class="section-title">What People <span>Say</span></h2>
+  </div>
+  <div class="rating-summary reveal">
+    <div class="rating-big">4.8</div>
+    <div class="rating-details">
+      <div class="stars">★★★★★</div>
+      <div class="rating-count">Based on 440+ Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Good food, great portions, good service, nice atmosphere. Exactly what you want from a neighborhood spot. We'll definitely be back!</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Michael R.</div>
+          <div class="review-date">Google Review · 2 weeks ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Amazing food and the dish sizes are HUGE. I couldn't finish my plate! Great value for the price. Sofia's is now our family's go-to spot in Anchorage.</p>
+      <div class="review-author">
+        <div class="review-avatar">J</div>
+        <div>
+          <div class="review-name">Jennifer L.</div>
+          <div class="review-date">Google Review · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Perfect place for family dining or quick pickup. Staff are super friendly and the food always comes out hot and fresh. Highly recommend the Philly Steak!</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sarah T.</div>
+          <div class="review-date">Google Review · 3 weeks ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Hidden gem alert! I drove past this place every day for months before finally trying it. Wish I'd gone sooner. The Mushroom Swiss Burger is incredible.</p>
+      <div class="review-author">
+        <div class="review-avatar">D</div>
+        <div>
+          <div class="review-name">David K.</div>
+          <div class="review-date">Google Review · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">We visited as a family of five and everyone left stuffed and satisfied. Prices are so fair for the quantity and quality. This is what dining out should feel like.</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <div class="review-name">Amanda W.</div>
+          <div class="review-date">Google Review · 2 months ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Best comfort food in Anchorage, hands down. The French Dip is absolutely amazing. Warm atmosphere, fast service, and you won't leave hungry. 10/10.</p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div>
+          <div class="review-name">Robert M.</div>
+          <div class="review-date">Google Review · 3 weeks ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-tag reveal">Photo Gallery</div>
+  <h2 class="section-title reveal">Taste It <span>With Your Eyes</span></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=900&q=90" alt="Sofia's Food" class="gallery-img">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600&q=85" alt="Burger" class="gallery-img">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee?w=600&q=85" alt="Restaurant atmosphere" class="gallery-img">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=900&q=90" alt="Comfort food spread" class="gallery-img">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=85" alt="Steak dish" class="gallery-img">
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="services-strip">
+  <div class="service-pill reveal"><div class="service-dot"></div> Dine-In Available</div>
+  <div class="service-pill reveal reveal-delay-1"><div class="service-dot"></div> Curbside Pickup</div>
+  <div class="service-pill reveal reveal-delay-2"><div class="service-dot"></div> Takeaway Orders</div>
+  <div class="service-pill reveal reveal-delay-3"><div class="service-dot"></div> Family Portions</div>
+</div>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-info reveal">
+    <div class="section-tag">Find Us</div>
+    <h2 class="section-title" style="margin-bottom:2rem;">Visit <span>Sofia's</span></h2>
+
+    <div class="info-block">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label">Address</div>
+        <div class="info-value">3801 Lois Dr, Anchorage, AK 99517</div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-icon">📞</div>
+      <div>
+        <div class="info-label">Phone</div>
+        <div class="info-value"><a href="tel:+19077481010">+1 907-748-1010</a></div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-icon">🕐</div>
+      <div>
+        <div class="info-label">Hours</div>
+        <div class="info-value">
+          <div class="hours-grid">
+            <span class="hours-day">Mon – Fri</span><span class="hours-time">10:00 AM – 8:00 PM</span>
+            <span class="hours-day">Saturday</span><span class="hours-time">10:00 AM – 8:00 PM</span>
+            <span class="hours-day">Sunday</span><span class="hours-time">11:00 AM – 7:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://maps.google.com/?q=3801+Lois+Dr+Anchorage+AK+99517" target="_blank" class="btn btn-red" style="margin-top:10px;">📍 Get Directions</a>
+  </div>
+
+  <div class="map-wrap reveal reveal-delay-2">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2936.0!2d-149.9003!3d61.1939!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x56c89d46e49e6ebb%3A0x1!2s3801+Lois+Dr%2C+Anchorage%2C+AK+99517!5e0!3m2!1sen!2sus!4v1"
+      allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Sofia's Restaurant Location">
+    </iframe>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <h2 class="cta-title reveal">Hungry? We've Got<br>You <em style="color:var(--gold);font-style:italic;">Covered.</em></h2>
+  <p class="cta-sub reveal">Big portions, great prices, warm service. Come taste the difference.</p>
+  <div class="cta-btns reveal">
+    <a href="tel:+19077481010" class="btn btn-primary">📞 Call Now — 907-748-1010</a>
+    <a href="https://maps.google.com/?q=3801+Lois+Dr+Anchorage+AK+99517" target="_blank" class="btn btn-outline">📍 Get Directions</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">🍽️ Sofia's Restaurant</div>
+      <p>Anchorage's favorite family restaurant serving generous comfort food at honest prices. Come as a guest, leave as family.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="Facebook">f</a>
+        <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+        <a href="#" class="social-btn" aria-label="Yelp">★</a>
+        <a href="#" class="social-btn" aria-label="Google">G</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#location">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+19077481010">📞 907-748-1010</a></li>
+        <li><a href="#">📍 3801 Lois Dr, Anchorage, AK 99517</a></li>
+        <li><a href="#">🕐 Mon–Sat: 10am–8pm</a></li>
+        <li><a href="#">🕐 Sun: 11am–7pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+  
+    <div>© 2026 <span class="footer-gold">Sofia's Restaurant</span>. All rights reserved. </div>
+    
+  </div>
+</footer>
+
+<!-- MOBILE STICKY CTA -->
+<div class="mobile-cta">
+  <a href="tel:+19077481010">📞 Tap to Call — 907-748-1010</a>
+</div>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Close menu on link click
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.12)';
+    } else {
+      navbar.style.boxShadow = '0 2px 24px rgba(139,30,30,0.10)';
+    }
+  });
+</script>
+</body>
+</html>
